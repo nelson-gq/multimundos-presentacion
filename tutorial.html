@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial para vendedores · Multimundos</title>
+<meta name="description" content="Aprendé a usar Multimundos en Windows paso a paso: clientes, ventas, cobros, recibos por WhatsApp, morosos y tu semana de cobro.">
+<link rel="icon" href="globo.png">
+<style>
+:root { --p:#7c3aed; --pi:#5b21b6; --ink:#171a35; --mut:#6c7193; --line:#e4e6f1; --bg:#f6f5fd; --ok:#15803d; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background:#fff; line-height:1.55; }
+a { color: inherit; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+header.top { position: sticky; top:0; z-index:20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; gap:18px; height:58px; }
+header.top img { height:34px; }
+header.top nav { margin-left:auto; display:flex; gap:6px; font-weight:600; font-size:14px; }
+header.top nav a { text-decoration:none; color: var(--mut); padding:7px 12px; border-radius:999px; }
+header.top nav a:hover { color: var(--p); }
+header.top nav a.act { background: var(--p); color:#fff; }
+.hero { background: linear-gradient(135deg,#160f38,#2a1a6b 55%,#13406b); color:#fff; padding: 52px 0 56px; }
+.hero h1 { font-size: clamp(30px,5vw,44px); line-height:1.12; margin:0 0 12px; }
+.hero p { font-size:18px; color:#d7d0f7; margin:0; max-width:680px; }
+.chips { position: sticky; top:58px; z-index:15; background:#fff; border-bottom:1px solid var(--line); }
+.chips .wrap { display:flex; gap:8px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:thin; }
+.chips a { white-space:nowrap; text-decoration:none; font-size:13.5px; font-weight:600; color: var(--mut); background: var(--bg); padding:7px 14px; border-radius:999px; border:1px solid var(--line); }
+.chips a:hover, .chips a.act { color:#fff; background: var(--p); border-color: var(--p); }
+section.cap { padding: 54px 0 28px; }
+section.cap:nth-of-type(even) { background: var(--bg); }
+.num { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background: var(--p); color:#fff; font-weight:800; margin-right:10px; font-size:16px; vertical-align:middle; }
+h2 { font-size: 28px; margin:0 0 6px; }
+.sub { color: var(--mut); margin:0 0 24px; max-width:720px; font-size:16.5px; }
+/* ---------- Carrusel ---------- */
+.car { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 16px 46px rgba(23,26,53,.10); overflow:hidden; }
+.car .vista { position:relative; overflow:hidden; background:#e9e6f7; }
+.car .pista { display:flex; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.car .dia { min-width:100%; padding: 16px 16px 0; }
+.ventana { border-radius:12px 12px 0 0; overflow:hidden; box-shadow:0 6px 24px rgba(23,26,53,.18); background:#fff; border:1px solid #d8d4ee; border-bottom:0; }
+.ventana .barra { height:30px; background: linear-gradient(#f3f1fc,#e7e3f7); display:flex; align-items:center; gap:7px; padding:0 12px; border-bottom:1px solid #d8d4ee; }
+.ventana .barra i { width:11px; height:11px; border-radius:50%; background:#d1cbe8; display:block; }
+.ventana .barra b { margin-left:10px; font-size:12px; color:#6c7193; font-weight:600; }
+.ventana img { display:block; width:100%; height:auto; cursor: zoom-in; }
+.car .flecha { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; border:0; background: rgba(23,26,53,.72); color:#fff; font-size:22px; cursor:pointer; display:grid; place-items:center; z-index:3; }
+.car .flecha:hover { background: var(--p); } .car .flecha.ant { left:10px; } .car .flecha.sig { right:10px; }
+.car .flecha[disabled] { opacity:.25; cursor:default; }
+.car .pie { order:-1; border-bottom:1px solid var(--line); min-height:104px; padding: 18px 24px 16px; display:grid; grid-template-columns: 1fr auto; gap:6px 20px; align-items:start; }
+.car .pie h3 { margin:0; font-size:19px; } .car .pie p { margin:4px 0 0; color: var(--mut); font-size:15.5px; grid-column:1; }
+.car .cuenta { font-size:13px; font-weight:700; color: var(--p); background: var(--bg); padding:4px 11px; border-radius:999px; white-space:nowrap; }
+.car .puntos { display:flex; justify-content:center; gap:8px; padding: 14px 0 16px; }
+.car .puntos button { width:9px; height:9px; border-radius:50%; border:0; background:#d4cfee; cursor:pointer; padding:0; transition: all .2s; }
+.car .puntos button.on { background: var(--p); width:26px; border-radius:6px; }
+ul.tips { list-style:none; padding:0; margin:20px 0 0; display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+ul.tips li { background:#fff; border:1px solid var(--line); border-left:4px solid var(--p); border-radius:12px; padding:12px 16px; font-size:15px; color:#3a3e63; }
+section.cap:nth-of-type(even) ul.tips li { background:#fff; }
+ul.tips b { color: var(--ink); }
+.cierre { padding: 60px 0; text-align:center; }
+.cierre .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:16px; text-align:left; margin:26px 0 8px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 2px 14px rgba(23,26,53,.05); }
+.card .ic { font-size:28px; } .card h3 { margin:6px 0 4px; font-size:17px; } .card p { margin:0; color: var(--mut); font-size:14.5px; }
+.btn { display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; font-size:16px; background: var(--p); color:#fff; margin-top:18px; }
+.btn:hover { filter: brightness(.95); }
+footer { background:#160f38; color:#bdb3ee; padding:30px 0; text-align:center; font-size:14px; }
+/* zoom */
+.zoom { position:fixed; inset:0; background: rgba(12,9,30,.9); z-index:50; display:none; align-items:center; justify-content:center; padding:24px; cursor: zoom-out; }
+.zoom.on { display:flex; } .zoom img { max-width:100%; max-height:100%; border-radius:10px; box-shadow:0 20px 80px rgba(0,0,0,.6); }
+@media (max-width: 800px) { header.top nav a:not(.act):not(.vol) { display:none; } .car .pie { grid-template-columns:1fr; } .car .flecha { width:38px; height:38px; } h2 { font-size:23px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="index.html"><img src="logo.png" alt="Multimundos"></a>
+  <nav><a class="vol" href="index.html">Inicio</a><a href="index.html#como">Cómo funciona</a><a href="index.html#descargar">Descargar</a><a class="act" href="tutorial.html">Tutorial</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Tutorial para vendedores</h1>
+  <p>Todo lo que hace Multimundos en Windows, paso a paso y con imágenes: de cargar un cliente a mandar el recibo por WhatsApp y ver cómo te fue en la semana.</p>
+</div></div>
+
+<div class="chips"><div class="wrap" id="chips">
+  <a href="#inicio">1 · Empezar</a><a href="#clientes">2 · Clientes</a><a href="#ventas">3 · Ventas</a><a href="#cobros">4 · Cobros y recibo</a><a href="#morosos">5 · Vencen hoy y morosos</a><a href="#semana">6 · Tu semana</a><a href="#perfil">7 · Tu perfil</a>
+</div></div>
+
+<section class="cap" id="inicio"><div class="wrap">
+  <h2><span class="num">1</span>Empezar</h2>
+  <p class="sub">Ingresás con el usuario que te dio el Admin y ya ves tu cartera: tus clientes, lo que cobraste esta semana y quién está atrasado.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Ingresá con tu usuario" data-d="Escribí el usuario y la contraseña que te dio el Admin. Si te olvidaste la contraseña, tocá “¿Olvidaste tu contraseña?”: se recupera por email si lo registraste en “Mi perfil”; si no, pedile una nueva al Admin."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos</b></div><img src="tutorial/01-ingreso.jpg" alt="Pantalla de ingreso" loading="lazy"></div></div>
+      <div class="dia" data-t="Mi panel: tu cartera de un vistazo" data-d="Arriba ves cuántos clientes tenés, tus ventas en curso, lo que cobraste en la semana y cuántos clientes están morosos. Abajo, la lista de tus clientes con su estado: Al día, Vence pronto, Moroso o Cancelada. El botón verde “Cobrar” te deja registrar un pago sin entrar a la ficha."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Mi panel</b></div><img src="tutorial/02-panel.jpg" alt="Mi panel" loading="lazy"></div></div>
+      <div class="dia" data-t="Buscá lo que necesitás" data-d="El buscador encuentra por nombre, número de tarjeta (NT), dirección, teléfono o artículo. Podés filtrar por plan: semanal, quincenal o mensual."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Buscar</b></div><img src="tutorial/03-buscar.jpg" alt="Búsqueda de clientes" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>Tus datos están en la nube.</b> Si se corta internet seguís trabajando y todo se sube solo cuando vuelve la conexión.</li>
+    <li><b>Tu cartera es solo tuya.</b> Cada vendedor ve únicamente sus clientes; el Admin ve todo.</li>
+  </ul>
+</div></section>
+
+<section class="cap" id="clientes"><div class="wrap">
+  <h2><span class="num">2</span>Clientes</h2>
+  <p class="sub">Cargá a tus clientes con su número de tarjeta y teléfono. Desde la ficha ves todas sus ventas y pagos.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Agregar un cliente" data-d="Tocá “Agregar cliente” y completá nombre, dirección y teléfono con código de área (por ejemplo 249 455-8821). El programa sugiere el siguiente NT libre. Si dejás tildada la casilla, al guardar pasás directo a cargar su primera venta."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Agregar cliente</b></div><img src="tutorial/04-nuevo-cliente.jpg" alt="Formulario de nuevo cliente" loading="lazy"></div></div>
+      <div class="dia" data-t="La ficha del cliente" data-d="Tocá cualquier cliente para abrir su ficha: sus datos, el saldo total, lo atrasado y cada venta con su barra de cuotas pagas, próximo vencimiento y última cuota. Desde acá cobrás, mandás WhatsApp, editás o agregás una venta."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Ficha</b></div><img src="tutorial/05-ficha.jpg" alt="Ficha del cliente" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>¿Tiene WhatsApp?</b> El programa solo comprueba que el número esté bien escrito. Tocá “Probar”: si abre el chat marcalo “Confirmado”, y si WhatsApp dice que no existe, “No tiene”.</li>
+    <li><b>Corregí datos cuando quieras.</b> En la ficha, “Editar” te deja cambiar los datos de los clientes que cargaste vos.</li>
+  </ul>
+</div></section>
+
+<section class="cap" id="ventas"><div class="wrap">
+  <h2><span class="num">3</span>Ventas</h2>
+  <p class="sub">Cada venta lleva artículo, plan, cantidad de cuotas y monto. El programa arma solo el cronograma de vencimientos.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Cargar una venta" data-d="Escribí el artículo, elegí el plan (semanal cada 7 días, quincenal cada 15 o mensual), la cantidad de cuotas y el monto de cada una. Abajo ves el resumen: saldo a pagar, cuándo vence la primera cuota y la última. Si el cliente dejó algo al comprar, anotalo en “Adelanto”."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Agregar venta</b></div><img src="tutorial/06-nueva-venta.jpg" alt="Formulario de venta" loading="lazy"></div></div>
+      <div class="dia" data-t="Corregir una venta" data-d="Si te equivocaste, tocá “Editar” en la venta. Podés cambiar el artículo y el plan en cualquier momento; las cuotas y el monto, solo mientras la venta todavía no tenga cobros. La fecha y el adelanto no se modifican."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Editar venta</b></div><img src="tutorial/11-editar-venta.jpg" alt="Editar una venta" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>Fecha de la venta:</b> podés cargar ventas de hasta 7 días atrás. Para una fecha anterior, pedíselo al Admin.</li>
+    <li><b>Un cliente, varias ventas:</b> cada una tiene su plan, sus cuotas y su saldo.</li>
+  </ul>
+</div></section>
+
+<section class="cap" id="cobros"><div class="wrap">
+  <h2><span class="num">4</span>Cobros y recibo</h2>
+  <p class="sub">Cobrar lleva un toque. El recibo se arma solo y se manda por WhatsApp.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Registrar un cobro" data-d="Elegí cuántas cuotas pagó con los botones + y −. El monto se calcula solo, y lo podés cambiar si el cliente paga una parte. Si debe cuotas atrasadas, “Cobrar lo atrasado” las suma de una vez. La fecha y la hora quedan registradas automáticamente."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Registrar cobro</b></div><img src="tutorial/07-cobrar.jpg" alt="Registrar cobro" loading="lazy"></div></div>
+      <div class="dia" data-t="El recibo con sello PAGADO" data-d="Al confirmar, se arma el recibo con tu logo, el detalle, el total y cuántas cuotas faltan. “Mandar por WhatsApp” abre el chat del cliente y deja el recibo copiado: hacé clic en el mensaje, apretá Ctrl+V y enviá. También podés guardarlo como imagen o copiarlo."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Recibo</b></div><img src="tutorial/08-recibo.jpg" alt="Recibo del cobro" loading="lazy"></div></div>
+      <div class="dia" data-t="Ver pagos y borrar un cobro mal cargado" data-d="En “Ver pagos” aparece cada cobro con fecha, hora y quién lo registró. Desde ahí volvés a abrir el recibo. Si te equivocaste, “Borrar” elimina tu cobro, pero solo mientras la semana de cobro siga abierta."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Pagos</b></div><img src="tutorial/10-pagos.jpg" alt="Lista de pagos" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>Semana cerrada, cobro firme.</b> Cuando llega el día y la hora de cierre que define el Admin, los cobros de esa semana ya no se pueden borrar.</li>
+    <li><b>Solo tus cobros.</b> Podés borrar únicamente los que registraste vos.</li>
+  </ul>
+</div></section>
+
+<section class="cap" id="morosos"><div class="wrap">
+  <h2><span class="num">5</span>Vencen hoy, morosos y avisos</h2>
+  <p class="sub">Cobrá puntualmente a los que vencen hoy y reclamá a los morosos. Una cuota pasa a moroso al día siguiente de vencer si no se pagó.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Filtro «Vencen hoy»" data-d="En Mi panel, al lado de Mensual, el filtro «Vencen hoy» muestra solo los clientes con una cuota que vence en el día, cada uno con su botón verde Cobrar. Ideal para armar la ronda de cobro."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Vencen hoy</b></div><img src="tutorial/18-vencen-hoy.jpg" alt="Filtro Vencen hoy" loading="lazy"></div></div>
+      <div class="dia" data-t="La lista de morosos" data-d="Ves cuántos clientes deben, la deuda atrasada total y el atraso promedio. Podés filtrar por plan, ordenar (por ejemplo, más días de atraso), exportar o imprimir la lista, y mandar el recordatorio con el botón verde de WhatsApp."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Morosos</b></div><img src="tutorial/12-morosos.jpg" alt="Lista de morosos" loading="lazy"></div></div>
+      <div class="dia" data-t="Recordatorios" data-d="Dos listas para avisar por WhatsApp: los que vencen hoy (para recordarles que paguen) y los morosos. Cada uno tiene su botón Enviar, y el programa anota a quién ya le avisaste."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Recordatorios</b></div><img src="tutorial/13-recordatorios.jpg" alt="Recordatorios" loading="lazy"></div></div>
+      <div class="dia" data-t="El mensaje de WhatsApp" data-d="Elegís el tipo de mensaje (vence hoy, cuota atrasada, bienvenida…) y la venta. El texto viene escrito con el nombre, la cuota y el saldo, y lo podés modificar antes de abrir WhatsApp. Los textos base los define el Admin."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Mensaje de WhatsApp</b></div><img src="tutorial/09-whatsapp.jpg" alt="Mensaje de WhatsApp" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>Aviso diario.</b> Windows te avisa todos los días cuántos clientes están morosos y cuántas cuotas vencen hoy.</li>
+    <li><b>Sin WhatsApp confirmado.</b> Si marcaste que un cliente no tiene WhatsApp, no se le ofrecen mensajes.</li>
+  </ul>
+</div></section>
+
+<section class="cap" id="semana"><div class="wrap">
+  <h2><span class="num">6</span>Tu semana de cobro</h2>
+  <p class="sub">Todo lo que cobrás se suma a tu semana. El Admin define el día y la hora de cierre.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Mi semana" data-d="Tocá la tarjeta “Mi semana” del panel: ves lo que cobraste día por día, cada cobro con su cliente y artículo, y el total de la semana en curso. Te muestra cuándo cierra."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Mi semana</b></div><img src="tutorial/14-mi-semana.jpg" alt="Mi semana" loading="lazy"></div></div>
+      <div class="dia" data-t="Mis semanas: tu historial" data-d="En “Mis semanas” ves cómo te fue semana tras semana: total cobrado, promedio, tu mejor semana y cómo viene la actual contra la anterior. El gráfico de barras y la tabla te dejan comparar de un vistazo; elegí ver 4, 12 o 26 semanas, o todas."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Mis semanas</b></div><img src="tutorial/15-mis-semanas.jpg" alt="Mis semanas" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>Cierre de la semana.</b> Por defecto es el lunes a las 23:59, pero lo puede cambiar el Admin. Siempre figura en el pie del programa.</li>
+    <li><b>Las semanas cerradas no se tocan.</b> Los números de tu historial quedan firmes.</li>
+  </ul>
+</div></section>
+
+<section class="cap" id="perfil"><div class="wrap">
+  <h2><span class="num">7</span>Tu perfil y apariencia</h2>
+  <p class="sub">Tocá tus iniciales, arriba a la derecha, para dejar el programa a tu gusto.</p>
+  <div class="car" data-car>
+    <div class="vista"><button class="flecha ant" aria-label="Anterior">‹</button><button class="flecha sig" aria-label="Siguiente">›</button><div class="pista">
+      <div class="dia" data-t="Mi perfil" data-d="Poné tu foto, elegí si WhatsApp se abre en la aplicación instalada o en WhatsApp Web, cambiá la apariencia, activá un PIN de 4 números para volver rápido cuando la pantalla se bloquea y registrá tu email para recuperar la contraseña."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Mi perfil</b></div><img src="tutorial/16-perfil.jpg" alt="Mi perfil" loading="lazy"></div></div>
+      <div class="dia" data-t="Tema claro, oscuro o automático" data-d="El tema oscuro cuida la vista si trabajás de noche. Se cambia al instante y queda guardado en tu computadora."><div class="ventana"><div class="barra"><i></i><i></i><i></i><b>Multimundos · Tema oscuro</b></div><img src="tutorial/17-oscuro.jpg" alt="Tema oscuro" loading="lazy"></div></div>
+    </div></div>
+    <div class="pie"><div><h3></h3><p></p></div><span class="cuenta"></span></div><div class="puntos"></div>
+  </div>
+  <ul class="tips">
+    <li><b>Seguridad.</b> Si dejás el programa sin tocar, se bloquea a los 10 minutos. Con el PIN lo desbloqueás rápido.</li>
+    <li><b>Chat interno.</b> El botón de la burbuja, arriba, te comunica con el resto del equipo.</li>
+  </ul>
+</div></section>
+
+<div class="cierre"><div class="wrap">
+  <h2>¿Listo para empezar?</h2>
+  <p class="sub" style="margin:0 auto">Descargá Multimundos para Windows y entrá con el usuario que te dio el Admin. Se actualiza solo.</p>
+  <a class="btn" href="index.html#descargar">Ir a la descarga</a>
+</div></div>
+
+<footer>Multimundos · Cuotas, cobranza y morosos</footer>
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+// ---- Carruseles
+document.querySelectorAll('[data-car]').forEach((car) => {
+  const pista = car.querySelector('.pista'), dias = [...car.querySelectorAll('.dia')], vista = car.querySelector('.vista');
+  const ant = car.querySelector('.ant'), sig = car.querySelector('.sig');
+  const h3 = car.querySelector('.pie h3'), p = car.querySelector('.pie p'), cuenta = car.querySelector('.cuenta'), puntos = car.querySelector('.puntos');
+  let i = 0;
+  dias.forEach((_, k) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Imagen ' + (k + 1)); b.onclick = () => ir(k); puntos.appendChild(b); });
+  function ir(n) {
+    i = Math.max(0, Math.min(dias.length - 1, n));
+    pista.style.transform = 'translateX(' + (-100 * i) + '%)';
+    h3.textContent = dias[i].dataset.t; p.textContent = dias[i].dataset.d;
+    cuenta.textContent = (i + 1) + ' / ' + dias.length;
+    [...puntos.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    ant.disabled = i === 0; sig.disabled = i === dias.length - 1;
+  }
+  ant.onclick = () => ir(i - 1); sig.onclick = () => ir(i + 1);
+  // deslizar con el dedo o el mouse
+  let x0 = null;
+  vista.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  vista.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) ir(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+  car.tabIndex = 0;
+  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') ir(i + 1); if (e.key === 'ArrowLeft') ir(i - 1); });
+  ir(0);
+});
+// ---- Ampliar una captura
+const zoom = document.getElementById('zoom');
+document.querySelectorAll('.ventana img').forEach((im) => im.addEventListener('click', () => { zoom.querySelector('img').src = im.src; zoom.classList.add('on'); }));
+zoom.addEventListener('click', () => zoom.classList.remove('on'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+// ---- Índice: marca la sección visible
+const enlaces = [...document.querySelectorAll('#chips a')];
+const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) enlaces.forEach((a) => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-35% 0px -60% 0px' });
+document.querySelectorAll('section.cap').forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>
