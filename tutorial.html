@@ -62,6 +62,15 @@ ul.tips b { color: var(--ink); }
 .btn { display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; font-size:16px; background: var(--p); color:#fff; margin-top:18px; }
 .btn:hover { filter: brightness(.95); }
 footer { background:#160f38; color:#bdb3ee; padding:30px 0; text-align:center; font-size:14px; }
+/* video */
+.videoSec { background:#160f38; padding: 0 0 46px; }
+.videoSec .wrap { max-width: 980px; }
+.videoCaja { background:#0d0824; border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.12); }
+.videoCaja video { display:block; width:100%; height:auto; background:#000; }
+.caps { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
+.caps button { border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#e8e3ff; font:600 13.5px "Segoe UI",system-ui,sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; }
+.caps button:hover { background:rgba(255,255,255,.18); } .caps button.on { background:var(--p); border-color:var(--p); color:#fff; }
+.videoSec .etq { text-align:center; color:#bdb3ee; font-size:14px; margin:0 0 14px; }
 /* zoom */
 .zoom { position:fixed; inset:0; background: rgba(12,9,30,.9); z-index:50; display:none; align-items:center; justify-content:center; padding:24px; cursor: zoom-out; }
 .zoom.on { display:flex; } .zoom img { max-width:100%; max-height:100%; border-radius:10px; box-shadow:0 20px 80px rgba(0,0,0,.6); }
@@ -77,6 +86,14 @@ footer { background:#160f38; color:#bdb3ee; padding:30px 0; text-align:center; f
 <div class="hero"><div class="wrap">
   <h1>Tutorial para vendedores</h1>
   <p>Todo lo que hace Multimundos en Windows, paso a paso y con imágenes: de cargar un cliente a mandar el recibo por WhatsApp y ver cómo te fue en la semana.</p>
+</div></div>
+
+<div class="videoSec"><div class="wrap">
+  <p class="etq">▶ Mirá el video (3 minutos y medio, con voz) o seguí abajo paso a paso con imágenes</p>
+  <div class="videoCaja"><video id="vid" controls preload="metadata" poster="tutorial/poster.jpg" src="tutorial/tutorial.mp4"></video></div>
+  <div class="caps" id="caps">
+    <button data-t="0">Introducción</button><button data-t="18">Mi panel</button><button data-t="39">Buscar y filtrar</button><button data-t="64">Agregar cliente</button><button data-t="83">Cargar venta</button><button data-t="103">Cobrar y recibo</button><button data-t="126">Pagos y WhatsApp</button><button data-t="144">Morosos y recordatorios</button><button data-t="167">Tu semana</button><button data-t="184">Perfil y tema</button>
+  </div>
 </div></div>
 
 <div class="chips"><div class="wrap" id="chips">
@@ -233,6 +250,11 @@ document.querySelectorAll('[data-car]').forEach((car) => {
   car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') ir(i + 1); if (e.key === 'ArrowLeft') ir(i - 1); });
   ir(0);
 });
+// ---- Video por capítulos
+const vid = document.getElementById('vid');
+const botones = [...document.querySelectorAll('#caps button')];
+botones.forEach((b) => b.addEventListener('click', () => { vid.currentTime = Number(b.dataset.t); vid.play(); }));
+vid.addEventListener('timeupdate', () => { let k = 0; botones.forEach((b, i) => { if (vid.currentTime >= Number(b.dataset.t) - 0.3) k = i; }); botones.forEach((b, i) => b.classList.toggle('on', i === k && vid.currentTime > 0)); });
 // ---- Ampliar una captura
 const zoom = document.getElementById('zoom');
 document.querySelectorAll('.ventana img').forEach((im) => im.addEventListener('click', () => { zoom.querySelector('img').src = im.src; zoom.classList.add('on'); }));
