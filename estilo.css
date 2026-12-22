@@ -1,0 +1,64 @@
+/* Base común de la presentación y el tutorial. Colores tomados del logo y de la barra del programa. */
+:root {
+  --noche: #1b2766;
+  --violeta: #2b3fae;
+  --violeta-osc: #1b2766;
+  --amarillo: #f4cf45;
+  --rojo: #b92d1c;
+  --verde: #176c38;
+  --tinta: #14182b;
+  --gris: #4d5266;
+  --linea: #d6d6cd;
+  --lila: #f0f0ea;
+  --titulo: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --texto: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --mano: "Caveat", "Segoe Print", cursive;
+  --salida: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; scrollbar-color: #b9b2e0 transparent; }
+body { margin: 0; font-family: var(--texto); color: var(--tinta); background: #fff; line-height: 1.6; font-size: 16px; }
+::selection { background: #d9c8ff; color: var(--noche); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #e8930c; outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--titulo); font-stretch: 75%; font-weight: 900; text-wrap: balance; letter-spacing: -.005em; }
+p { text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Encabezado */
+header.top { position: sticky; top: 0; z-index: 20; background: #fff; }
+header.top::after { content: ""; display: block; height: 3px; background: var(--tinta); }
+header.top .wrap { display: flex; align-items: center; gap: 16px; height: 62px; }
+header.top .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 23px/1 var(--titulo); font-stretch: 75%; }
+header.top .marca img { width: 36px; height: 36px; }
+header.top nav { margin-left: auto; display: flex; gap: 4px; font-weight: 600; font-size: 14.5px; }
+header.top nav a { text-decoration: none; color: var(--gris); padding: 8px 12px; border-radius: 4px; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+header.top nav a.act { background: var(--violeta); color: #fff; }
+header.top nav a.destacado { background: var(--noche); color: #fff; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 22px; border: 1.5px solid transparent; border-radius: 4px; font: 700 16px/1.2 var(--texto); text-decoration: none; cursor: pointer; transition: transform .16s var(--salida), background-color .16s ease, border-color .16s ease; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.blanco { background: #fff; color: var(--violeta-osc); }
+.btn.verde { background: var(--verde); color: #fff; }
+.btn.violeta { background: var(--violeta); color: #fff; }
+.btn.borde { border-color: rgba(255,255,255,.4); color: #fff; }
+
+footer { background: var(--noche); color: #c7c1ef; padding: 34px 0; text-align: center; font-size: 14px; }
+
+@media (hover: hover) and (pointer: fine) {
+  header.top nav a:not(.act):not(.destacado):hover { background: var(--lila); color: var(--violeta-osc); }
+  .btn.blanco:hover { background: #e7e9f8; }
+  .btn.verde:hover { background: #126c33; }
+  .btn.violeta:hover { background: var(--violeta-osc); }
+  .btn.borde:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+}
+@media (max-width: 760px) {
+  header.top .marca span { display: none; }
+  header.top nav a.opc { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

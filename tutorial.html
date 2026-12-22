@@ -6,34 +6,26 @@
 <title>Tutorial para vendedores · Multimundos</title>
 <meta name="description" content="Aprendé a usar Multimundos en Windows paso a paso: clientes, ventas, cobros, recibos por WhatsApp, morosos y tu semana de cobro.">
 <link rel="icon" href="globo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
 <style>
-:root { --p:#7c3aed; --pi:#5b21b6; --ink:#171a35; --mut:#6c7193; --line:#e4e6f1; --bg:#f6f5fd; --ok:#15803d; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 130px; }
-body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background:#fff; line-height:1.55; }
-a { color: inherit; }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
-header.top { position: sticky; top:0; z-index:20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); }
-header.top .wrap { display:flex; align-items:center; gap:18px; height:58px; }
-header.top img { height:34px; }
-header.top nav { margin-left:auto; display:flex; gap:6px; font-weight:600; font-size:14px; }
-header.top nav a { text-decoration:none; color: var(--mut); padding:7px 12px; border-radius:999px; }
-header.top nav a:hover { color: var(--p); }
-header.top nav a.act { background: var(--p); color:#fff; }
-.hero { background: linear-gradient(135deg,#160f38,#2a1a6b 55%,#13406b); color:#fff; padding: 52px 0 56px; }
+html { scroll-padding-top: 130px; }
+.hero { background: var(--noche); color:#fff; padding: 52px 0 56px; }
 .hero h1 { font-size: clamp(30px,5vw,44px); line-height:1.12; margin:0 0 12px; }
 .hero p { font-size:18px; color:#d7d0f7; margin:0; max-width:680px; }
-.chips { position: sticky; top:58px; z-index:15; background:#fff; border-bottom:1px solid var(--line); }
+.chips { position: sticky; top:65px; z-index:15; background:#fff; border-bottom:1px solid var(--linea); }
 .chips .wrap { display:flex; gap:8px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:thin; }
-.chips a { white-space:nowrap; text-decoration:none; font-size:13.5px; font-weight:600; color: var(--mut); background: var(--bg); padding:7px 14px; border-radius:999px; border:1px solid var(--line); }
-.chips a:hover, .chips a.act { color:#fff; background: var(--p); border-color: var(--p); }
+.chips a { white-space:nowrap; text-decoration:none; font-size:13.5px; font-weight:600; color: var(--gris); background: var(--lila); padding:7px 14px; border-radius:999px; border:1px solid var(--linea); }
+.chips a:hover, .chips a.act { color:#fff; background: var(--violeta); border-color: var(--violeta); }
 section.cap { padding: 54px 0 28px; }
-section.cap:nth-of-type(even) { background: var(--bg); }
-.num { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background: var(--p); color:#fff; font-weight:800; margin-right:10px; font-size:16px; vertical-align:middle; }
+section.cap:nth-of-type(even) { background: var(--lila); }
+.num { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background: var(--violeta); color:#fff; font-weight:800; margin-right:10px; font-size:16px; vertical-align:middle; }
 h2 { font-size: 28px; margin:0 0 6px; }
-.sub { color: var(--mut); margin:0 0 24px; max-width:720px; font-size:16.5px; }
+.sub { color: var(--gris); margin:0 0 24px; max-width:720px; font-size:16.5px; }
 /* ---------- Carrusel ---------- */
-.car { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 16px 46px rgba(23,26,53,.10); overflow:hidden; }
+.car { display:flex; flex-direction:column; background:#fff; border:1px solid var(--linea); border-radius:20px; box-shadow:0 16px 46px rgba(23,26,53,.10); overflow:hidden; }
 .car .vista { position:relative; overflow:hidden; background:#e9e6f7; }
 .car .pista { display:flex; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 .car .dia { min-width:100%; padding: 16px 16px 0; }
@@ -43,44 +35,57 @@ h2 { font-size: 28px; margin:0 0 6px; }
 .ventana .barra b { margin-left:10px; font-size:12px; color:#6c7193; font-weight:600; }
 .ventana img { display:block; width:100%; height:auto; cursor: zoom-in; }
 .car .flecha { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; border:0; background: rgba(23,26,53,.72); color:#fff; font-size:22px; cursor:pointer; display:grid; place-items:center; z-index:3; }
-.car .flecha:hover { background: var(--p); } .car .flecha.ant { left:10px; } .car .flecha.sig { right:10px; }
+.car .flecha:hover { background: var(--violeta); } .car .flecha.ant { left:10px; } .car .flecha.sig { right:10px; }
 .car .flecha[disabled] { opacity:.25; cursor:default; }
-.car .pie { order:-1; border-bottom:1px solid var(--line); min-height:104px; padding: 18px 24px 16px; display:grid; grid-template-columns: 1fr auto; gap:6px 20px; align-items:start; }
-.car .pie h3 { margin:0; font-size:19px; } .car .pie p { margin:4px 0 0; color: var(--mut); font-size:15.5px; grid-column:1; }
-.car .cuenta { font-size:13px; font-weight:700; color: var(--p); background: var(--bg); padding:4px 11px; border-radius:999px; white-space:nowrap; }
+.car .pie { order:-1; border-bottom:1px solid var(--linea); min-height:104px; padding: 18px 24px 16px; display:grid; grid-template-columns: 1fr auto; gap:6px 20px; align-items:start; }
+.car .pie h3 { margin:0; font-size:19px; } .car .pie p { margin:4px 0 0; color: var(--gris); font-size:15.5px; grid-column:1; }
+.car .cuenta { font-size:13px; font-weight:700; color: var(--violeta); background: var(--lila); padding:4px 11px; border-radius:999px; white-space:nowrap; }
 .car .puntos { display:flex; justify-content:center; gap:8px; padding: 14px 0 16px; }
 .car .puntos button { width:9px; height:9px; border-radius:50%; border:0; background:#d4cfee; cursor:pointer; padding:0; transition: all .2s; }
-.car .puntos button.on { background: var(--p); width:26px; border-radius:6px; }
+.car .puntos button.on { background: var(--violeta); width:26px; border-radius:6px; }
 ul.tips { list-style:none; padding:0; margin:20px 0 0; display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
-ul.tips li { background:#fff; border:1px solid var(--line); border-left:4px solid var(--p); border-radius:12px; padding:12px 16px; font-size:15px; color:#3a3e63; }
+ul.tips li { background:#fff; border:1px solid var(--linea); border-radius:12px; padding:12px 16px; font-size:15px; color:#3a3e63; }
 section.cap:nth-of-type(even) ul.tips li { background:#fff; }
-ul.tips b { color: var(--ink); }
+ul.tips b { color: var(--tinta); }
 .cierre { padding: 60px 0; text-align:center; }
 .cierre .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:16px; text-align:left; margin:26px 0 8px; }
-.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 2px 14px rgba(23,26,53,.05); }
-.card .ic { font-size:28px; } .card h3 { margin:6px 0 4px; font-size:17px; } .card p { margin:0; color: var(--mut); font-size:14.5px; }
-.btn { display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; font-size:16px; background: var(--p); color:#fff; margin-top:18px; }
-.btn:hover { filter: brightness(.95); }
-footer { background:#160f38; color:#bdb3ee; padding:30px 0; text-align:center; font-size:14px; }
+.card { background:#fff; border:1px solid var(--linea); border-radius:16px; padding:20px; box-shadow:0 2px 14px rgba(23,26,53,.05); }
+.card .ic { font-size:28px; } .card h3 { margin:6px 0 4px; font-size:17px; } .card p { margin:0; color: var(--gris); font-size:14.5px; }
 /* video */
-.videoSec { background:#160f38; padding: 0 0 46px; }
+.videoSec { background:var(--noche); padding: 0 0 46px; }
 .videoSec .wrap { max-width: 980px; }
 .videoCaja { background:#0d0824; border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.12); }
 .videoCaja video { display:block; width:100%; height:auto; background:#000; }
 .caps { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
 .caps button { border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#e8e3ff; font:600 13.5px "Segoe UI",system-ui,sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; }
-.caps button:hover { background:rgba(255,255,255,.18); } .caps button.on { background:var(--p); border-color:var(--p); color:#fff; }
+.caps button:hover { background:rgba(255,255,255,.18); } .caps button.on { background:var(--violeta); border-color:var(--violeta); color:#fff; }
 .videoSec .etq { text-align:center; color:#bdb3ee; font-size:14px; margin:0 0 14px; }
 /* zoom */
 .zoom { position:fixed; inset:0; background: rgba(12,9,30,.9); z-index:50; display:none; align-items:center; justify-content:center; padding:24px; cursor: zoom-out; }
 .zoom.on { display:flex; } .zoom img { max-width:100%; max-height:100%; border-radius:10px; box-shadow:0 20px 80px rgba(0,0,0,.6); }
-@media (max-width: 800px) { header.top nav a:not(.act):not(.vol) { display:none; } .car .pie { grid-template-columns:1fr; } .car .flecha { width:38px; height:38px; } h2 { font-size:23px; } }
+@media (max-width: 800px) { .car .pie { grid-template-columns:1fr; } .car .flecha { width:38px; height:38px; } h2 { font-size:23px; } }
+/* tema oscuro */
+:root { --noche:#000; --violeta:#3f3f46; --violeta-osc:#fff; --tinta:#f5f5f7; --gris:#a1a1aa; --linea:#27272c; --lila:#0b0b0e; --titulo:Geist,"Segoe UI",system-ui,sans-serif; --texto:Geist,"Segoe UI",system-ui,sans-serif; }
+html { color-scheme:dark; }
+body { background:#000; }
+h1,h2,h3 { font-stretch:100%; font-weight:600; letter-spacing:-.03em; }
+header.top, .chips { background:#000; }
+header.top::after { height:1px; background:var(--linea); }
+header.top .marca { font-stretch:100%; font-weight:600; font-size:18px; }
+header.top nav a, .btn { border-radius:99px; }
+header.top nav a.destacado, .btn.violeta { background:#fff; color:#000; }
+.car, .card, ul.tips li, section.cap:nth-of-type(even) ul.tips li { background:#111114; box-shadow:none; color:#a1a1aa; }
+.car .vista { background:#18181b; }
+.car .pie h3, .card h3, ul.tips b { color:#f5f5f7; }
+.car .cuenta { background:#27272c; color:#f5f5f7; }
+.ventana { border-color:#34343b; }
+footer { background:#000; border-top:1px solid var(--linea); color:#a1a1aa; }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a href="index.html"><img src="logo.png" alt="Multimundos"></a>
-  <nav><a class="vol" href="index.html">Inicio</a><a href="index.html#como">Cómo funciona</a><a href="index.html#descargar">Descargar</a><a class="act" href="tutorial.html">Tutorial</a></nav>
+  <a class="marca" href="index.html"><img src="globo.png" alt=""><span>Multimundos</span></a>
+  <nav aria-label="Secciones"><a class="opc" href="index.html">Inicio</a><a class="opc" href="index.html#como">Cómo funciona</a><a class="act" href="tutorial.html">Tutorial</a><a class="destacado" href="index.html#descargar">Descargar</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -89,7 +94,7 @@ footer { background:#160f38; color:#bdb3ee; padding:30px 0; text-align:center; f
 </div></div>
 
 <div class="videoSec"><div class="wrap">
-  <p class="etq">▶ Mirá el video (3 minutos y medio, con voz) o seguí abajo paso a paso con imágenes</p>
+  <p class="etq">Mirá el video (3 minutos y medio, con voz) o seguí abajo paso a paso con imágenes</p>
   <div class="videoCaja"><video id="vid" controls preload="metadata" poster="tutorial/poster.jpg" src="tutorial/tutorial.mp4"></video></div>
   <div class="caps" id="caps">
     <button data-t="0">Introducción</button><button data-t="18">Mi panel</button><button data-t="39">Buscar y filtrar</button><button data-t="64">Agregar cliente</button><button data-t="83">Cargar venta</button><button data-t="103">Cobrar y recibo</button><button data-t="126">Pagos y WhatsApp</button><button data-t="144">Morosos y recordatorios</button><button data-t="167">Tu semana</button><button data-t="184">Perfil y tema</button>
@@ -219,7 +224,7 @@ footer { background:#160f38; color:#bdb3ee; padding:30px 0; text-align:center; f
 <div class="cierre"><div class="wrap">
   <h2>¿Listo para empezar?</h2>
   <p class="sub" style="margin:0 auto">Descargá Multimundos para Windows y entrá con el usuario que te dio el Admin. Se actualiza solo.</p>
-  <a class="btn" href="index.html#descargar">Ir a la descarga</a>
+  <a class="btn violeta" href="index.html#descargar" style="margin-top:18px">Ir a la descarga</a>
 </div></div>
 
 <footer>Multimundos · Cuotas, cobranza y morosos</footer>
